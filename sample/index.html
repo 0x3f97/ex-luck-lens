@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ex-Luck Lens</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e4e1d8;--accent:#2f6b4f;--warn:#a4441b;--lucky:#d08a2c;--bar:#9db8a8}
+@media (prefers-color-scheme:dark){:root{--bg:#151614;--fg:#ecebe6;--muted:#a3a29b;--line:#2d2e2a;--accent:#7fc4a0;--warn:#f08a5d;--lucky:#e8a94b;--bar:#4f6e5d}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif;margin:0;padding:24px 16px}
+main{max-width:1180px;margin:0 auto} h1{font-size:28px;margin:0 0 4px} .lede{color:var(--muted);margin:0 0 20px;max-width:760px}
+.insight{border-left:3px solid var(--accent);padding:10px 14px;margin:0 0 22px;max-width:860px}
+.wrap{overflow-x:auto} td:first-child{min-width:150px} table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .strong{font-weight:700}
+.warn{color:var(--warn);font-weight:700} .sub{font-size:12px;color:var(--muted)} .muted{color:var(--muted);font-size:13px}
+a{color:var(--accent)} code{font-size:12px} .spark .bar{fill:var(--bar)} .spark .lucky{fill:var(--lucky)}
+details{margin-top:22px} footer{margin-top:28px;font-size:13px;color:var(--muted)}
+</style></head><body><main>
+<h1>Ex-Luck Lens</h1>
+<p class="lede">Pool dashboards annualise one day of fees. We recompute each Solana pool's fee APR over
+30 complete days with its 3 busiest days removed, using fees read from the pool's own
+Solana account. If a yield only exists on lucky days, an LP should not plan on it.</p>
+<p class="insight">Across 9 of Solana's most-traded pools, the 3 busiest days out of 30 carried a median <b>27%</b> of all volume (an even split would be 10%). For the 5 pools whose fee we read onchain, the one-day headline APR was a median <b>0.7×</b> the Ex-Luck APR; worst: cbBTC / WBTC at 2.9×. Meanwhile <b>30 of the top 40</b> Solana pools by 24h volume hold under the reserve floor: $498.47M of volume on $777.2k of liquidity, where any one-day APR is noise.</p>
+<p class="sub">Pool data: Powered by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> ·
+LP fees: Solana mainnet accounts</p>
+<div class="wrap"><table>
+<thead><tr><th>Pool</th><th class="n">Reserve</th><th>LP fee (onchain)</th><th class="n">Headline APR<br>(24h)</th>
+<th class="n">30d mean APR</th><th class="n">Ex-Luck APR</th><th class="n">Headline ÷<br>Ex-Luck</th>
+<th class="n">Top-3 share</th><th class="n">Ex-Luck daily<br>turnover</th><th class="n">30d price</th>
+<th>Daily volume <span class="sub">(orange = removed)</span></th></tr></thead>
+<tbody><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE" rel="noopener">SOL / USDC</a>
+  <div class="sub">orca · <code>Czfq…44zE</code></div></td>
+<td class="n">$14.05M</td>
+<td>0.035%<div class="sub">Orca Whirlpool account</div></td>
+<td class="n">57.0%</td>
+<td class="n">88.2%</td>
+<td class="n strong">77.2%</td>
+<td class="n ">0.7×</td>
+<td class="n">21%</td>
+<td class="n">6.07×</td>
+<td class="n">-30.4%<div class="sub">IL ≥ 1.62%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="22.3" width="4.0" height="11.7"/><rect class="bar" x="5.5" y="23.2" width="4.0" height="10.8"/><rect class="bar" x="10.5" y="19.2" width="4.0" height="14.8"/><rect class="bar" x="15.5" y="18.9" width="4.0" height="15.1"/><rect class="bar" x="20.5" y="21.5" width="4.0" height="12.5"/><rect class="bar" x="25.5" y="22.8" width="4.0" height="11.2"/><rect class="bar" x="30.5" y="20.2" width="4.0" height="13.8"/><rect class="bar" x="35.5" y="22.9" width="4.0" height="11.1"/><rect class="bar" x="40.5" y="20.7" width="4.0" height="13.3"/><rect class="bar" x="45.5" y="17.1" width="4.0" height="16.9"/><rect class="bar" x="50.5" y="23.2" width="4.0" height="10.8"/><rect class="bar" x="55.5" y="25.7" width="4.0" height="8.3"/><rect class="bar" x="60.5" y="18.9" width="4.0" height="15.1"/><rect class="bar" x="65.5" y="20.3" width="4.0" height="13.7"/><rect class="bar" x="70.5" y="19.8" width="4.0" height="14.2"/><rect class="bar" x="75.5" y="26.0" width="4.0" height="8.0"/><rect class="bar" x="80.5" y="21.9" width="4.0" height="12.1"/><rect class="bar" x="85.5" y="28.1" width="4.0" height="5.9"/><rect class="bar" x="90.5" y="21.9" width="4.0" height="12.1"/><rect class="bar" x="95.5" y="20.0" width="4.0" height="14.0"/><rect class="bar" x="100.5" y="23.2" width="4.0" height="10.8"/><rect class="bar" x="105.5" y="24.3" width="4.0" height="9.7"/><rect class="lucky" x="110.5" y="3.5" width="4.0" height="30.5"/><rect class="lucky" x="115.5" y="2.0" width="4.0" height="32.0"/><rect class="lucky" x="120.5" y="10.5" width="4.0" height="23.5"/><rect class="bar" x="125.5" y="25.4" width="4.0" height="8.6"/><rect class="bar" x="130.5" y="21.0" width="4.0" height="13.0"/><rect class="bar" x="135.5" y="24.7" width="4.0" height="9.3"/><rect class="bar" x="140.5" y="21.3" width="4.0" height="12.7"/><rect class="bar" x="145.5" y="25.0" width="4.0" height="9.0"/></svg></td>
+</tr><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM" rel="noopener">cbBTC / USDC</a>
+  <div class="sub">orca · <code>HxA6…syLM</code></div></td>
+<td class="n">$2.84M</td>
+<td>0.035%<div class="sub">Orca Whirlpool account</div></td>
+<td class="n">45.6%</td>
+<td class="n">72.3%</td>
+<td class="n strong">62.2%</td>
+<td class="n ">0.7×</td>
+<td class="n">22%</td>
+<td class="n">4.90×</td>
+<td class="n">-36.6%<div class="sub">IL ≥ 2.55%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="26.0" width="4.0" height="8.0"/><rect class="bar" x="5.5" y="25.2" width="4.0" height="8.8"/><rect class="bar" x="10.5" y="21.1" width="4.0" height="12.9"/><rect class="bar" x="15.5" y="15.3" width="4.0" height="18.7"/><rect class="bar" x="20.5" y="19.7" width="4.0" height="14.3"/><rect class="bar" x="25.5" y="23.6" width="4.0" height="10.4"/><rect class="bar" x="30.5" y="24.4" width="4.0" height="9.6"/><rect class="bar" x="35.5" y="25.7" width="4.0" height="8.3"/><rect class="bar" x="40.5" y="23.3" width="4.0" height="10.7"/><rect class="bar" x="45.5" y="19.4" width="4.0" height="14.6"/><rect class="bar" x="50.5" y="18.7" width="4.0" height="15.3"/><rect class="bar" x="55.5" y="24.2" width="4.0" height="9.8"/><rect class="bar" x="60.5" y="15.8" width="4.0" height="18.2"/><rect class="bar" x="65.5" y="21.5" width="4.0" height="12.5"/><rect class="bar" x="70.5" y="21.4" width="4.0" height="12.6"/><rect class="bar" x="75.5" y="27.8" width="4.0" height="6.2"/><rect class="bar" x="80.5" y="23.6" width="4.0" height="10.4"/><rect class="bar" x="85.5" y="30.4" width="4.0" height="3.6"/><rect class="bar" x="90.5" y="26.2" width="4.0" height="7.8"/><rect class="bar" x="95.5" y="24.1" width="4.0" height="9.9"/><rect class="bar" x="100.5" y="23.6" width="4.0" height="10.4"/><rect class="bar" x="105.5" y="25.0" width="4.0" height="9.0"/><rect class="lucky" x="110.5" y="2.0" width="4.0" height="32.0"/><rect class="lucky" x="115.5" y="6.9" width="4.0" height="27.1"/><rect class="lucky" x="120.5" y="4.6" width="4.0" height="29.4"/><rect class="bar" x="125.5" y="19.0" width="4.0" height="15.0"/><rect class="bar" x="130.5" y="18.0" width="4.0" height="16.0"/><rect class="bar" x="135.5" y="23.3" width="4.0" height="10.7"/><rect class="bar" x="140.5" y="21.7" width="4.0" height="12.3"/><rect class="bar" x="145.5" y="25.0" width="4.0" height="9.0"/></svg></td>
+</tr><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA" rel="noopener">WBTC / SOL</a>
+  <div class="sub">orca · <code>B5Ew…4PQA</code></div></td>
+<td class="n">$1.36M</td>
+<td>0.043%<div class="sub">Orca Whirlpool account</div></td>
+<td class="n">98.7%</td>
+<td class="n">68.5%</td>
+<td class="n strong">55.3%</td>
+<td class="n ">1.8×</td>
+<td class="n">27%</td>
+<td class="n">3.48×</td>
+<td class="n">-36.6%<div class="sub">IL ≥ 2.55%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="28.4" width="4.0" height="5.6"/><rect class="bar" x="5.5" y="28.5" width="4.0" height="5.5"/><rect class="bar" x="10.5" y="25.4" width="4.0" height="8.6"/><rect class="bar" x="15.5" y="23.7" width="4.0" height="10.3"/><rect class="bar" x="20.5" y="27.7" width="4.0" height="6.3"/><rect class="bar" x="25.5" y="25.8" width="4.0" height="8.2"/><rect class="bar" x="30.5" y="26.8" width="4.0" height="7.2"/><rect class="bar" x="35.5" y="27.1" width="4.0" height="6.9"/><rect class="bar" x="40.5" y="28.2" width="4.0" height="5.8"/><rect class="bar" x="45.5" y="23.6" width="4.0" height="10.4"/><rect class="bar" x="50.5" y="21.1" width="4.0" height="12.9"/><rect class="bar" x="55.5" y="29.4" width="4.0" height="4.6"/><rect class="bar" x="60.5" y="23.9" width="4.0" height="10.1"/><rect class="bar" x="65.5" y="27.5" width="4.0" height="6.5"/><rect class="bar" x="70.5" y="25.6" width="4.0" height="8.4"/><rect class="bar" x="75.5" y="29.8" width="4.0" height="4.2"/><rect class="bar" x="80.5" y="27.2" width="4.0" height="6.8"/><rect class="bar" x="85.5" y="30.8" width="4.0" height="3.2"/><rect class="bar" x="90.5" y="28.3" width="4.0" height="5.7"/><rect class="bar" x="95.5" y="25.0" width="4.0" height="9.0"/><rect class="bar" x="100.5" y="28.6" width="4.0" height="5.4"/><rect class="bar" x="105.5" y="28.8" width="4.0" height="5.2"/><rect class="lucky" x="110.5" y="5.1" width="4.0" height="28.9"/><rect class="lucky" x="115.5" y="8.6" width="4.0" height="25.4"/><rect class="lucky" x="120.5" y="2.0" width="4.0" height="32.0"/><rect class="bar" x="125.5" y="16.8" width="4.0" height="17.2"/><rect class="bar" x="130.5" y="18.4" width="4.0" height="15.6"/><rect class="bar" x="135.5" y="24.2" width="4.0" height="9.8"/><rect class="bar" x="140.5" y="20.0" width="4.0" height="14.0"/><rect class="bar" x="145.5" y="18.1" width="4.0" height="15.9"/></svg></td>
+</tr><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv" rel="noopener">SOL / USDC</a>
+  <div class="sub">raydium-clmm · <code>3ucN…sUxv</code></div></td>
+<td class="n">$4.57M</td>
+<td>0.034%<div class="sub">Raydium CLMM AmmConfig 3h2e…</div></td>
+<td class="n">36.2%</td>
+<td class="n">56.5%</td>
+<td class="n strong">50.6%</td>
+<td class="n ">0.7×</td>
+<td class="n">19%</td>
+<td class="n">4.13×</td>
+<td class="n">-30.4%<div class="sub">IL ≥ 1.62%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="21.3" width="4.0" height="12.7"/><rect class="bar" x="5.5" y="22.0" width="4.0" height="12.0"/><rect class="bar" x="10.5" y="18.8" width="4.0" height="15.2"/><rect class="bar" x="15.5" y="17.0" width="4.0" height="17.0"/><rect class="bar" x="20.5" y="20.1" width="4.0" height="13.9"/><rect class="bar" x="25.5" y="21.3" width="4.0" height="12.7"/><rect class="bar" x="30.5" y="19.0" width="4.0" height="15.0"/><rect class="bar" x="35.5" y="20.1" width="4.0" height="13.9"/><rect class="bar" x="40.5" y="18.3" width="4.0" height="15.7"/><rect class="bar" x="45.5" y="15.1" width="4.0" height="18.9"/><rect class="bar" x="50.5" y="17.2" width="4.0" height="16.8"/><rect class="bar" x="55.5" y="24.6" width="4.0" height="9.4"/><rect class="bar" x="60.5" y="12.3" width="4.0" height="21.7"/><rect class="bar" x="65.5" y="18.8" width="4.0" height="15.2"/><rect class="bar" x="70.5" y="17.5" width="4.0" height="16.5"/><rect class="bar" x="75.5" y="25.4" width="4.0" height="8.6"/><rect class="bar" x="80.5" y="20.2" width="4.0" height="13.8"/><rect class="bar" x="85.5" y="27.7" width="4.0" height="6.3"/><rect class="bar" x="90.5" y="23.5" width="4.0" height="10.5"/><rect class="bar" x="95.5" y="20.9" width="4.0" height="13.1"/><rect class="bar" x="100.5" y="22.0" width="4.0" height="12.0"/><rect class="bar" x="105.5" y="23.7" width="4.0" height="10.3"/><rect class="lucky" x="110.5" y="2.9" width="4.0" height="31.1"/><rect class="lucky" x="115.5" y="2.0" width="4.0" height="32.0"/><rect class="lucky" x="120.5" y="10.9" width="4.0" height="23.1"/><rect class="bar" x="125.5" y="20.1" width="4.0" height="13.9"/><rect class="bar" x="130.5" y="20.3" width="4.0" height="13.7"/><rect class="bar" x="135.5" y="24.0" width="4.0" height="10.0"/><rect class="bar" x="140.5" y="22.7" width="4.0" height="11.3"/><rect class="bar" x="145.5" y="24.7" width="4.0" height="9.3"/></svg></td>
+</tr><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/4v8ufj8Hj7UvFgtofQJAtzUud5xomwZfEqfCTHZ4wM72" rel="noopener">cbBTC / WBTC</a>
+  <div class="sub">orca · <code>4v8u…wM72</code></div></td>
+<td class="n">$1.02M</td>
+<td>0.009%<div class="sub">Orca Whirlpool account</div></td>
+<td class="n">38.7%</td>
+<td class="n">16.9%</td>
+<td class="n strong">13.4%</td>
+<td class="n warn">2.9×</td>
+<td class="n">29%</td>
+<td class="n">4.23×</td>
+<td class="n">-36.3%<div class="sub">IL ≥ 2.49%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="31.6" width="4.0" height="2.4"/><rect class="bar" x="5.5" y="29.0" width="4.0" height="5.0"/><rect class="bar" x="10.5" y="27.2" width="4.0" height="6.8"/><rect class="lucky" x="15.5" y="11.9" width="4.0" height="22.1"/><rect class="bar" x="20.5" y="28.6" width="4.0" height="5.4"/><rect class="bar" x="25.5" y="31.7" width="4.0" height="2.3"/><rect class="bar" x="30.5" y="31.3" width="4.0" height="2.7"/><rect class="bar" x="35.5" y="30.1" width="4.0" height="3.9"/><rect class="bar" x="40.5" y="31.1" width="4.0" height="2.9"/><rect class="bar" x="45.5" y="29.5" width="4.0" height="4.5"/><rect class="bar" x="50.5" y="25.9" width="4.0" height="8.1"/><rect class="bar" x="55.5" y="32.6" width="4.0" height="1.4"/><rect class="bar" x="60.5" y="29.3" width="4.0" height="4.7"/><rect class="bar" x="65.5" y="31.6" width="4.0" height="2.4"/><rect class="bar" x="70.5" y="27.2" width="4.0" height="6.8"/><rect class="bar" x="75.5" y="31.5" width="4.0" height="2.5"/><rect class="bar" x="80.5" y="29.9" width="4.0" height="4.1"/><rect class="bar" x="85.5" y="23.8" width="4.0" height="10.2"/><rect class="bar" x="90.5" y="31.0" width="4.0" height="3.0"/><rect class="bar" x="95.5" y="26.8" width="4.0" height="7.2"/><rect class="bar" x="100.5" y="30.3" width="4.0" height="3.7"/><rect class="bar" x="105.5" y="29.6" width="4.0" height="4.4"/><rect class="lucky" x="110.5" y="2.0" width="4.0" height="32.0"/><rect class="lucky" x="115.5" y="11.1" width="4.0" height="22.9"/><rect class="bar" x="120.5" y="17.5" width="4.0" height="16.5"/><rect class="bar" x="125.5" y="18.0" width="4.0" height="16.0"/><rect class="bar" x="130.5" y="13.5" width="4.0" height="20.5"/><rect class="bar" x="135.5" y="23.3" width="4.0" height="10.7"/><rect class="bar" x="140.5" y="19.5" width="4.0" height="14.5"/><rect class="bar" x="145.5" y="13.7" width="4.0" height="20.3"/></svg></td>
+</tr><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6" rel="noopener">SOL / USDC</a>
+  <div class="sub">meteora · <code>5rCf…HAS6</code></div></td>
+<td class="n">$2.40M</td>
+<td><span class="muted">not read · turnover only</span></td>
+<td class="n">–</td>
+<td class="n">–</td>
+<td class="n strong">–</td>
+<td class="n ">–</td>
+<td class="n">19%</td>
+<td class="n">7.56×</td>
+<td class="n">-30.4%<div class="sub">IL ≥ 1.61%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="20.1" width="4.0" height="13.9"/><rect class="bar" x="5.5" y="18.2" width="4.0" height="15.8"/><rect class="lucky" x="10.5" y="6.4" width="4.0" height="27.6"/><rect class="bar" x="15.5" y="12.2" width="4.0" height="21.8"/><rect class="bar" x="20.5" y="17.7" width="4.0" height="16.3"/><rect class="bar" x="25.5" y="16.2" width="4.0" height="17.8"/><rect class="bar" x="30.5" y="18.0" width="4.0" height="16.0"/><rect class="bar" x="35.5" y="20.9" width="4.0" height="13.1"/><rect class="bar" x="40.5" y="20.5" width="4.0" height="13.5"/><rect class="bar" x="45.5" y="18.5" width="4.0" height="15.5"/><rect class="bar" x="50.5" y="23.6" width="4.0" height="10.4"/><rect class="bar" x="55.5" y="26.3" width="4.0" height="7.7"/><rect class="bar" x="60.5" y="19.6" width="4.0" height="14.4"/><rect class="bar" x="65.5" y="24.7" width="4.0" height="9.3"/><rect class="bar" x="70.5" y="22.0" width="4.0" height="12.0"/><rect class="bar" x="75.5" y="26.9" width="4.0" height="7.1"/><rect class="bar" x="80.5" y="23.4" width="4.0" height="10.6"/><rect class="bar" x="85.5" y="28.6" width="4.0" height="5.4"/><rect class="bar" x="90.5" y="24.8" width="4.0" height="9.2"/><rect class="bar" x="95.5" y="20.8" width="4.0" height="13.2"/><rect class="bar" x="100.5" y="22.9" width="4.0" height="11.1"/><rect class="bar" x="105.5" y="25.6" width="4.0" height="8.4"/><rect class="bar" x="110.5" y="10.4" width="4.0" height="23.6"/><rect class="bar" x="115.5" y="12.9" width="4.0" height="21.1"/><rect class="lucky" x="120.5" y="8.3" width="4.0" height="25.7"/><rect class="bar" x="125.5" y="18.7" width="4.0" height="15.3"/><rect class="bar" x="130.5" y="15.5" width="4.0" height="18.5"/><rect class="lucky" x="135.5" y="2.0" width="4.0" height="32.0"/><rect class="bar" x="140.5" y="14.8" width="4.0" height="19.2"/><rect class="bar" x="145.5" y="24.4" width="4.0" height="9.6"/></svg></td>
+</tr><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT" rel="noopener">USDT / USDC</a>
+  <div class="sub">byreal · <code>23Xo…wsCT</code></div></td>
+<td class="n">$1.09M</td>
+<td><span class="muted">not read · turnover only</span></td>
+<td class="n">–</td>
+<td class="n">–</td>
+<td class="n strong">–</td>
+<td class="n ">–</td>
+<td class="n">27%</td>
+<td class="n">6.85×</td>
+<td class="n">0.5%<div class="sub">IL ≥ 0.00%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="30.1" width="4.0" height="3.9"/><rect class="bar" x="5.5" y="29.7" width="4.0" height="4.3"/><rect class="bar" x="10.5" y="26.8" width="4.0" height="7.2"/><rect class="bar" x="15.5" y="26.5" width="4.0" height="7.5"/><rect class="lucky" x="20.5" y="13.2" width="4.0" height="20.8"/><rect class="bar" x="25.5" y="25.1" width="4.0" height="8.9"/><rect class="bar" x="30.5" y="28.2" width="4.0" height="5.8"/><rect class="bar" x="35.5" y="29.6" width="4.0" height="4.4"/><rect class="bar" x="40.5" y="28.0" width="4.0" height="6.0"/><rect class="bar" x="45.5" y="27.5" width="4.0" height="6.5"/><rect class="bar" x="50.5" y="30.7" width="4.0" height="3.3"/><rect class="bar" x="55.5" y="31.3" width="4.0" height="2.7"/><rect class="bar" x="60.5" y="24.9" width="4.0" height="9.1"/><rect class="bar" x="65.5" y="29.0" width="4.0" height="5.0"/><rect class="bar" x="70.5" y="28.8" width="4.0" height="5.2"/><rect class="bar" x="75.5" y="32.2" width="4.0" height="1.8"/><rect class="bar" x="80.5" y="29.4" width="4.0" height="4.6"/><rect class="bar" x="85.5" y="27.9" width="4.0" height="6.1"/><rect class="bar" x="90.5" y="27.8" width="4.0" height="6.2"/><rect class="bar" x="95.5" y="27.4" width="4.0" height="6.6"/><rect class="bar" x="100.5" y="25.2" width="4.0" height="8.8"/><rect class="bar" x="105.5" y="30.1" width="4.0" height="3.9"/><rect class="bar" x="110.5" y="22.9" width="4.0" height="11.1"/><rect class="bar" x="115.5" y="17.4" width="4.0" height="16.6"/><rect class="bar" x="120.5" y="13.8" width="4.0" height="20.2"/><rect class="bar" x="125.5" y="23.2" width="4.0" height="10.8"/><rect class="lucky" x="130.5" y="2.0" width="4.0" height="32.0"/><rect class="bar" x="135.5" y="21.3" width="4.0" height="12.7"/><rect class="lucky" x="140.5" y="12.0" width="4.0" height="22.0"/><rect class="bar" x="145.5" y="20.7" width="4.0" height="13.3"/></svg></td>
+</tr><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5" rel="noopener">MU / USDC</a>
+  <div class="sub">meteora · <code>13ME…nYF5</code></div></td>
+<td class="n">$3.50M</td>
+<td><span class="muted">not read · turnover only</span></td>
+<td class="n">–</td>
+<td class="n">–</td>
+<td class="n strong">–</td>
+<td class="n ">–</td>
+<td class="n">54%</td>
+<td class="n">0.26×</td>
+<td class="n">5.1%<div class="sub">IL ≥ 0.03%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="5.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="10.5" y="31.8" width="4.0" height="2.2"/><rect class="bar" x="15.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="20.5" y="32.8" width="4.0" height="1.2"/><rect class="bar" x="25.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="30.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="35.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="40.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="45.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="50.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="55.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="60.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="65.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="70.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="75.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="80.5" y="31.5" width="4.0" height="2.5"/><rect class="bar" x="85.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="90.5" y="31.5" width="4.0" height="2.5"/><rect class="bar" x="95.5" y="23.3" width="4.0" height="10.7"/><rect class="bar" x="100.5" y="22.5" width="4.0" height="11.5"/><rect class="bar" x="105.5" y="25.4" width="4.0" height="8.6"/><rect class="bar" x="110.5" y="21.3" width="4.0" height="12.7"/><rect class="lucky" x="115.5" y="19.1" width="4.0" height="14.9"/><rect class="bar" x="120.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="125.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="130.5" y="32.8" width="4.0" height="1.2"/><rect class="bar" x="135.5" y="31.4" width="4.0" height="2.6"/><rect class="lucky" x="140.5" y="13.3" width="4.0" height="20.7"/><rect class="lucky" x="145.5" y="2.0" width="4.0" height="32.0"/></svg></td>
+</tr><tr>
+<td><a href="https://www.geckoterminal.com/solana/pools/A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq" rel="noopener">Punch / SOL</a>
+  <div class="sub">pumpswap · <code>A6KH…1vrq</code></div></td>
+<td class="n">$470.0k</td>
+<td><span class="muted">not read · turnover only</span></td>
+<td class="n">–</td>
+<td class="n">–</td>
+<td class="n strong">–</td>
+<td class="n ">–</td>
+<td class="n">77%</td>
+<td class="n">0.05×</td>
+<td class="n">96.5%<div class="sub">IL ≥ 5.45%</div></td>
+<td><svg class="spark" viewBox="0 0 150 34" width="150" height="34" role="img" aria-label="daily volume, lucky days highlighted"><rect class="bar" x="0.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="5.5" y="32.7" width="4.0" height="1.3"/><rect class="lucky" x="10.5" y="2.0" width="4.0" height="32.0"/><rect class="bar" x="15.5" y="31.2" width="4.0" height="2.8"/><rect class="bar" x="20.5" y="32.8" width="4.0" height="1.2"/><rect class="bar" x="25.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="30.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="35.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="40.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="45.5" y="31.9" width="4.0" height="2.1"/><rect class="bar" x="50.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="55.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="60.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="65.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="70.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="75.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="80.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="85.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="90.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="95.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="100.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="105.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="110.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="115.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="120.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="125.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="130.5" y="33.0" width="4.0" height="1.0"/><rect class="bar" x="135.5" y="33.0" width="4.0" height="1.0"/><rect class="lucky" x="140.5" y="24.3" width="4.0" height="9.7"/><rect class="lucky" x="145.5" y="26.0" width="4.0" height="8.0"/></svg></td>
+</tr></tbody></table></div>
+<details><summary>Screened out (31)</summary><ul><li>TENEO / SOL (pumpswap): $40.54M 24h volume on $0.29 reserve, reserve &lt; $250,000</li><li>SOL / USDC (humidifi): $34.85M 24h volume on $95.9k reserve, reserve &lt; $250,000</li><li>DAC / SOL (pumpswap): $30.96M 24h volume on $0.02 reserve, reserve &lt; $250,000</li><li>UOF / SOL (pumpswap): $24.18M 24h volume on $0.79 reserve, reserve &lt; $250,000</li><li>Punch / SOL (pumpswap): $21.31M 24h volume on $155.5k reserve, reserve &lt; $250,000</li><li>MOONCAT / SOL (pumpswap): $20.81M 24h volume on $0.02 reserve, reserve &lt; $250,000</li><li>ANT / USDC (meteora): $19.79M 24h volume on $594.8k reserve, only 22 complete days of history</li><li>AU79 / SOL (pumpswap): $19.25M 24h volume on $0.02 reserve, reserve &lt; $250,000</li><li>GUNGUN / SOL (pumpswap): $18.37M 24h volume on $213.93 reserve, reserve &lt; $250,000</li><li>BITBUX / SOL (pumpswap): $17.65M 24h volume on $0.01 reserve, reserve &lt; $250,000</li><li>MOONCAT / SOL (pumpswap): $16.70M 24h volume on $0.01 reserve, reserve &lt; $250,000</li><li>SCHRO / SOL (pumpswap): $16.28M 24h volume on $0.01 reserve, reserve &lt; $250,000</li><li>MCU / SOL (pumpswap): $15.94M 24h volume on $0.00 reserve, reserve &lt; $250,000</li><li>PUMPCHAN / SOL (pumpswap): $15.37M 24h volume on $133.4k reserve, reserve &lt; $250,000</li><li>bob / SOL (pumpswap): $15.06M 24h volume on $0.01 reserve, reserve &lt; $250,000</li><li>CNT / SOL (pumpswap): $14.60M 24h volume on $0.00 reserve, reserve &lt; $250,000</li><li>Punch / SOL (pumpswap): $14.47M 24h volume on $0.00 reserve, reserve &lt; $250,000</li><li>GUNGUN / SOL (pumpswap): $14.08M 24h volume on $0.01 reserve, reserve &lt; $250,000</li><li>ZETA / SOL (pumpswap): $13.81M 24h volume on $0.01 reserve, reserve &lt; $250,000</li><li>UOF / SOL (pumpswap): $13.16M 24h volume on $0.01 reserve, reserve &lt; $250,000</li><li>LIANG / SOL (pumpswap): $12.84M 24h volume on $0.01 reserve, reserve &lt; $250,000</li><li>GOTF / SOL (pumpswap): $12.77M 24h volume on $0.00 reserve, reserve &lt; $250,000</li><li>Speed / SOL (pumpswap): $12.44M 24h volume on $0.02 reserve, reserve &lt; $250,000</li><li>AU79 / SOL (pumpswap): $12.42M 24h volume on $117.3k reserve, reserve &lt; $250,000</li><li>GOTF / SOL (pumpswap): $10.66M 24h volume on $0.00 reserve, reserve &lt; $250,000</li></ul>
+<p class="sub">Pools below the reserve floor are where one-day APRs are most misleading: volume many times the
+reserve usually means wash trading or a just-launched token.</p></details>
+<details><summary>Method and limits</summary><ul>
+<li>Ex-Luck APR = mean daily LP fees without the top 3 volume days ÷ reserve × 365.</li>
+<li>LP fee = swap fee minus protocol / fund cuts, decoded from the Orca Whirlpool or Raydium CLMM account on
+Solana mainnet. Other pool programs show turnover only; we do not guess fees.</li>
+<li>Reserve is today's value from CoinGecko for every day in the window (no reserve history), so a pool whose
+TVL grew recently shows a lower APR than LPs earned earlier.</li>
+<li>IL shown is for a full-range 50/50 position; concentrated ranges lose more when price leaves the range.</li>
+<li>Generated 2026-12-11T12:59:02+00:00 · CoinGecko access tier: keyless.</li>
+</ul></details>
+<footer>Pools, volume, reserves and OHLCV: Powered by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>
+(onchain endpoints). LP fee rates read from Solana mainnet accounts. Not investment advice.</footer>
+</main></body></html>
