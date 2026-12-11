@@ -9,6 +9,8 @@ top of the volume charts with almost no liquidity behind them.
 
 Entry for the CoinGecko × Superteam **Long Tail** hackathon, *Analytics, Data & Media* track.
 
+**Demo video (2:07):** https://x.com/ftk_ai/status/2131377051097788620
+
 **Live sample report:** https://0x3f97.github.io/ex-luck-lens/sample/ (the saved run in `sample/`).
 
 ![Ex-Luck table](docs/screenshot-table.png)
